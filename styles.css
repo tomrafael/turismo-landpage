@@ -1,0 +1,1012 @@
+/* ============================================
+   RESET E CONFIGURAÇÕES BÁSICAS
+   ============================================ */
+
+/* 
+    RESET CSS: Remove estilos padrão dos navegadores.
+    POR QUÊ? Cada navegador tem estilos padrão diferentes.
+    Sem reset, sua página pode parecer diferente em Chrome, Firefox, Safari.
+    
+    * (seletor universal): Aplica a TODOS os elementos.
+    CUIDADO: Pode ser pesado em páginas muito grandes (use com moderação).
+*/
+* {
+    margin: 0;
+    /* 
+        margin: 0: Remove margens padrão.
+        POR QUÊ? Navegadores adicionam margem em <body>, <h1>, <p>, etc.
+        Sem isso, você teria espaços inesperados.
+    */
+    padding: 0;
+    /* 
+        padding: 0: Remove padding padrão.
+        POR QUÊ? Alguns elementos têm padding padrão (ex: <ul>).
+    */
+    box-sizing: border-box;
+    /* 
+        box-sizing: border-box: INCLUI padding e border no cálculo da largura.
+        
+        EXEMPLO SEM border-box:
+        .caixa { width: 300px; padding: 20px; }
+        Largura total = 340px (300 + 20 + 20) ❌
+        
+        EXEMPLO COM border-box:
+        .caixa { width: 300px; padding: 20px; }
+        Largura total = 300px (padding incluído) ✅
+        
+        POR QUÊ usar? Cálculos de largura muito mais previsíveis!
+        SEM ISSO, você vai quebrar a cabeça com overflow e elementos maiores que o esperado.
+        
+        ERRO COMUM: Esquecer border-box e depois ter que calcular manualmente.
+    */
+}
+
+/* ============================================
+   VARIÁVEIS CSS (Cores e Tipografia)
+   ============================================ */
+
+:root {
+    /* Cores principais */
+    --cor-primaria: #2c5f8d;
+    /* 
+        Cor primária: Azul escuro usado em títulos, links, botões principais.
+        POR QUÊ hex (#2c5f8d) e não nome (blue)? 
+        - Controle exato da cor
+        - Consistência entre navegadores
+        Alternativas: rgb(), rgba(), hsl()
+    */
+    --cor-secundaria: #4a90a4;
+    /* Cor secundária: Azul claro para hover, variações. */
+    --cor-destaque: #f39c12;
+    --cor-texto: #333333;
+    --cor-texto-claro: #666666;
+    --cor-fundo: #ffffff;
+    --cor-fundo-claro: #f8f9fa;
+    --cor-fundo-escuro: #1a1a1a;
+    
+    /* Tipografia */
+    --fonte-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    
+    /* Espaçamentos */
+    --espacamento-pequeno: 1rem;
+    --espacamento-medio: 2rem;
+    --espacamento-grande: 4rem;
+    
+    /* Largura máxima do container */
+    --largura-maxima: 1200px;
+}
+
+/* ============================================
+   ESTILOS GERAIS
+   ============================================ */
+
+body {
+    font-family: var(--fonte-base);
+    /* 
+        font-family: Define fonte para toda a página.
+        Herda para todos os elementos (a menos que sobrescrito).
+        Usa variável CSS para facilitar mudanças futuras.
+    */
+    color: var(--cor-texto);
+    /* 
+        color: Cor do texto padrão.
+        Herda para todos os elementos de texto.
+    */
+    line-height: 1.6;
+    /* 
+        line-height: Altura da linha (espaçamento entre linhas).
+        1.6 = 160% da altura da fonte.
+        POR QUÊ não 1.0? Texto muito "apertado" é difícil de ler.
+        Valores comuns: 1.4-1.8 para texto corrido.
+        SEM unidade (1.6) = múltiplo da fonte (melhor que 1.6em).
+    */
+    background-color: var(--cor-fundo);
+    /* Fundo branco padrão. */
+}
+
+/* Container centralizado com largura máxima */
+.container {
+    max-width: var(--largura-maxima);
+    /* 
+        max-width: Largura máxima, mas pode ser menor.
+        POR QUÊ max-width e não width?
+        - Em telas menores que 1200px, ocupa 100% da largura (responsivo!)
+        - Em telas maiores, limita a 1200px (não estica até as bordas)
+        
+        Se usasse width: 1200px, em mobile teria scroll horizontal (ruim!).
+    */
+    margin: 0 auto;
+    /* 
+        margin: 0 auto: Centraliza horizontalmente.
+        POR QUÊ funciona?
+        - 0: Margem vertical (topo e baixo)
+        - auto: Margem horizontal (esquerda e direita) calculada automaticamente
+        - Navegador divide espaço igualmente = centralizado!
+        
+        TRUQUE: Só funciona com elementos block que têm largura definida (ou max-width).
+    */
+    padding: 0 var(--espacamento-pequeno);
+    /* 
+        padding: Espaçamento interno.
+        0: Topo e baixo (sem padding vertical)
+        var(--espacamento-pequeno): Esquerda e direita (1rem = 16px)
+        
+        POR QUÊ padding lateral?
+        - Em mobile, evita que conteúdo encoste nas bordas da tela
+        - Melhora legibilidade e UX
+    */
+}
+
+/* Títulos de seção */
+h2 {
+    font-size: 2rem;
+    color: var(--cor-primaria);
+    margin-bottom: var(--espacamento-pequeno);
+    text-align: center;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--cor-texto-claro);
+    margin-bottom: var(--espacamento-medio);
+    font-size: 1.1rem;
+}
+
+/* ============================================
+   HEADER E NAVEGAÇÃO
+   ============================================ */
+
+header {
+    background-color: var(--cor-fundo);
+    /* Fundo branco para header. */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* 
+        box-shadow: Sombra ao redor do elemento.
+        SINTAXE: offset-x offset-y blur-radius spread-radius color
+        
+        0: Deslocamento horizontal (sem deslocamento)
+        2px: Deslocamento vertical (sombra embaixo)
+        5px: Blur (desfoque da sombra)
+        rgba(0, 0, 0, 0.1): Preto com 10% de opacidade (sombra sutil)
+        
+        POR QUÊ sombra? Separa visualmente o header do conteúdo (profundidade).
+        Alternativa: border-bottom, mas sombra é mais moderna.
+    */
+    position: sticky;
+    /* 
+        position: sticky: Elemento fica fixo quando rola até certa posição.
+        
+        DIFERENÇAS:
+        - static (padrão): Flui normalmente
+        - relative: Pode usar top/left, mas ocupa espaço no fluxo
+        - absolute: Posiciona relativo ao pai com position (não static)
+        - fixed: Sempre fixo na viewport (não ocupa espaço)
+        - sticky: Fica fixo quando necessário (ocupa espaço no fluxo)
+        
+        POR QUÊ sticky em vez de fixed?
+        - sticky só fica fixo quando você rola (melhor UX)
+        - fixed sempre ocupa espaço (pode sobrepor conteúdo)
+        
+        FUNCIONA COM: top, bottom, left, right (define quando "gruda")
+    */
+    top: 0;
+    /* 
+        top: 0: Quando rolar, header "gruda" no topo (0px do topo).
+        Sem isso, sticky não funciona!
+    */
+    z-index: 100;
+    /* 
+        z-index: Controla ordem de empilhamento (qual elemento fica na frente).
+        Números maiores = mais na frente.
+        
+        POR QUÊ 100?
+        - Garante que header fique acima de outros elementos
+        - Número alto o suficiente, mas não exagerado (evite z-index: 9999)
+        
+        REGRA: Use o menor número possível que funcione.
+        ERRO COMUM: z-index: 9999 em tudo (dificulta manutenção).
+        
+        FUNCIONA APENAS COM: position diferente de static!
+    */
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem var(--espacamento-pequeno);
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    color: var(--cor-primaria);
+    margin: 0;
+}
+
+/* Navegação */
+nav ul {
+    list-style: none;
+    /* 
+        list-style: none: Remove marcadores da lista (bolinhas, números).
+        POR QUÊ? Menu não precisa de marcadores (são links, não lista de itens).
+        Sem isso, você veria bolinhas antes de cada item do menu.
+    */
+    display: flex;
+    /* 
+        display: flex: Ativa Flexbox (layout flexível).
+        POR QUÊ Flexbox?
+        - Alinha itens horizontalmente facilmente
+        - Controla espaçamento e alinhamento
+        - Responsivo (flex-wrap quebra linha se necessário)
+        
+        ALTERNATIVA: display: grid (melhor para layouts 2D complexos).
+    */
+    gap: 1.5rem;
+    /* 
+        gap: Espaço entre itens do flex/grid.
+        POR QUÊ gap e não margin em cada item?
+        - Mais simples (não precisa calcular margens negativas)
+        - Espaçamento uniforme automático
+        - Não afeta primeiro/último item (margin precisaria :first-child, :last-child)
+        
+        SUPORTE: gap funciona em Flexbox (desde 2021) e Grid (desde sempre).
+        Se precisar suportar navegadores antigos, use margin nos itens.
+    */
+    flex-wrap: wrap;
+    /* 
+        flex-wrap: wrap: Permite que itens quebrem para linha de baixo.
+        POR QUÊ? Em telas pequenas, menu não cabe em uma linha.
+        Sem wrap, itens sairiam da tela (overflow horizontal = ruim!).
+        
+        ALTERNATIVAS:
+        - nowrap (padrão): Nunca quebra (pode causar overflow)
+        - wrap-reverse: Quebra, mas ordem invertida
+    */
+}
+
+nav a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus {
+    /* 
+        :hover: Quando mouse está sobre o elemento.
+        :focus: Quando elemento está focado (teclado: Tab).
+        
+        POR QUÊ ambos? Acessibilidade!
+        - :hover: Usuários de mouse
+        - :focus: Usuários de teclado (navegação sem mouse)
+        
+        SEMPRE inclua :focus quando usar :hover em elementos interativos!
+        ERRO COMUM: Só usar :hover = inacessível para teclado.
+    */
+    color: var(--cor-primaria);
+    /* Muda cor do texto no hover/focus (feedback visual). */
+    outline: 2px solid var(--cor-primaria);
+    /* 
+        outline: Linha ao redor do elemento (indicador de foco).
+        POR QUÊ outline e não border?
+        - outline NÃO ocupa espaço (não afeta layout)
+        - border ocupa espaço (pode causar "pulo" no layout)
+        - outline é específico para indicar foco (semântica)
+        
+        POR QUÊ não remover outline?
+        - Acessibilidade: Usuários de teclado precisam ver onde estão!
+        - NUNCA remova outline sem substituir por algo equivalente.
+        
+        ERRO COMUM: outline: none; (torna site inacessível).
+    */
+    outline-offset: 2px;
+    /* 
+        outline-offset: Espaça o outline do elemento.
+        POR QUÊ? Visualmente melhor (outline não fica colado no elemento).
+        Sem isso, outline fica muito próximo (pode ser difícil de ver).
+    */
+}
+
+/* ============================================
+   SEÇÃO HERO (Destaque Principal)
+   ============================================ */
+
+#hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80');
+    /* 
+        background-image: Define imagem de fundo.
+        
+        linear-gradient(...): Overlay escuro sobre a imagem.
+        POR QUÊ overlay?
+        - Aumenta contraste do texto branco sobre a imagem
+        - Torna texto mais legível
+        - Efeito visual profissional
+        
+        rgba(0, 0, 0, 0.4): Preto com 40% de opacidade.
+        Você pode ajustar 0.4 para mais claro (0.2) ou mais escuro (0.6).
+        
+        MÚLTIPLAS IMAGENS: Primeira imagem fica "na frente".
+        Aqui: gradient fica sobre a foto (cria overlay).
+    */
+    background-size: cover;
+    /* 
+        background-size: cover: Imagem cobre toda a área mantendo proporção.
+        
+        ALTERNATIVAS:
+        - contain: Mostra imagem inteira (pode deixar espaço vazio)
+        - 100% 100%: Estica imagem (pode distorcer)
+        - auto: Tamanho original (pode não cobrir área)
+        
+        POR QUÊ cover?
+        - Sempre cobre a área (sem espaços vazios)
+        - Mantém proporção (não distorce)
+        - Pode cortar partes da imagem (mas sempre cobre)
+        
+        ERRO COMUM: Usar contain e ficar com espaços vazios.
+    */
+    background-position: center;
+    /* 
+        background-position: Posiciona a imagem de fundo.
+        center: Centraliza a imagem.
+        
+        POR QUÊ importante com cover?
+        - cover pode cortar partes da imagem
+        - center garante que parte central fique visível (geralmente o mais importante)
+        
+        ALTERNATIVAS: top, bottom, left, right, ou valores como 50% 30%
+    */
+    background-attachment: fixed;
+    /* 
+        background-attachment: fixed: Imagem fica fixa enquanto você rola (efeito parallax).
+        
+        POR QUÊ usar?
+        - Efeito visual moderno e impactante
+        - Imagem não "rola" com o conteúdo
+        
+        CUIDADO:
+        - Pode causar problemas de performance em mobile
+        - Alguns navegadores mobile ignoram (comportamento inconsistente)
+        - Em produção, considere remover em mobile com media query
+        
+        ALTERNATIVA: scroll (padrão, imagem rola com conteúdo).
+    */
+    min-height: 500px;
+    /* 
+        min-height: Altura mínima (pode crescer se conteúdo for maior).
+        
+        POR QUÊ min-height e não height?
+        - height fixo: Se conteúdo for maior, vaza (overflow)
+        - min-height: Garante altura mínima, mas permite crescimento
+        
+        POR QUÊ 500px?
+        - Hero deve ter impacto visual (não muito pequeno)
+        - 500px é um bom tamanho para desktop
+        - Em mobile, pode ser menor (use media query se necessário)
+        
+        ERRO COMUM: height: 500px e depois conteúdo vaza.
+    */
+    display: flex;
+    /* 
+        display: flex: Ativa Flexbox para centralizar conteúdo.
+        POR QUÊ Flexbox para centralizar?
+        - align-items: center (vertical)
+        - justify-content: center (horizontal)
+        - Muito mais simples que position absolute + transform!
+    */
+    align-items: center;
+    /* 
+        align-items: center: Centraliza verticalmente (eixo cruzado do flex).
+        Funciona porque flex-direction é row (padrão, horizontal).
+    */
+    justify-content: center;
+    /* 
+        justify-content: center: Centraliza horizontalmente (eixo principal do flex).
+    */
+    text-align: center;
+    /* 
+        text-align: center: Centraliza texto dentro dos elementos.
+        POR QUÊ necessário se já tem justify-content: center?
+        - justify-content centraliza os ELEMENTOS
+        - text-align centraliza o TEXTO dentro dos elementos
+        - Ambos são necessários aqui!
+    */
+    color: white;
+    /* Texto branco para contraste com fundo escuro (overlay). */
+    padding: var(--espacamento-grande) var(--espacamento-pequeno);
+    /* 
+        padding: Espaçamento interno do hero.
+        Grande verticalmente (4rem), pequeno horizontalmente (1rem).
+        Em mobile, padding lateral evita que texto encoste nas bordas.
+    */
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--espacamento-pequeno);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: var(--espacamento-medio);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Botão do Hero */
+.btn-hero {
+    display: inline-block;
+    /* 
+        display: inline-block: Combina características de inline e block.
+        
+        POR QUÊ inline-block e não block ou inline?
+        - inline: Não aceita width/height/padding vertical (limitado)
+        - block: Ocupa toda largura disponível (não queremos isso em botão)
+        - inline-block: Aceita dimensões MAS não ocupa toda largura ✅
+        
+        RESULTADO: Botão tem tamanho do conteúdo + padding, não estica.
+    */
+    background-color: var(--cor-destaque);
+    /* Cor de fundo laranja (destaque). */
+    color: white;
+    /* Texto branco para contraste. */
+    padding: 1rem 2rem;
+    /* 
+        padding: 1rem 2rem: Espaçamento interno do botão.
+        1rem vertical (topo/baixo), 2rem horizontal (esquerda/direita).
+        
+        POR QUÊ padding grande?
+        - Área clicável maior = melhor UX (especialmente mobile)
+        - Botão não fica "apertado"
+        - Recomendação: Mínimo 44x44px para área clicável (acessibilidade)
+    */
+    text-decoration: none;
+    /* Remove sublinhado do link (botão não precisa sublinhado). */
+    border-radius: 5px;
+    /* Cantos levemente arredondados (visual moderno). */
+    font-weight: bold;
+    /* Texto em negrito (destaque). */
+    font-size: 1.1rem;
+    /* Tamanho de fonte ligeiramente maior (destaque). */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    /* 
+        transition: Anima mudanças suavemente.
+        background-color: 0.3s (mudança de cor)
+        transform: 0.2s (movimento, mais rápido que cor)
+        
+        POR QUÊ tempos diferentes?
+        - Movimento (transform) pode ser mais rápido (mais responsivo)
+        - Cor (background-color) pode ser um pouco mais lenta (mais suave)
+    */
+}
+
+.btn-hero:hover,
+.btn-hero:focus {
+    /* 
+        :hover E :focus: Ambos para acessibilidade.
+        Sempre inclua :focus quando usar :hover!
+    */
+    background-color: #e67e22;
+    /* Cor mais escura no hover (feedback visual). */
+    transform: translateY(-2px);
+    /* Move botão 2px para cima (efeito de "levantar"). */
+    outline: 3px solid rgba(255, 255, 255, 0.5);
+    /* 
+        outline: Borda branca semi-transparente no foco.
+        POR QUÊ branco? Contraste com fundo laranja (visível).
+        POR QUÊ rgba? Semi-transparente (não muito forte).
+    */
+    outline-offset: 2px;
+    /* Espaça outline do botão (melhor visualmente). */
+}
+
+/* ============================================
+   SEÇÃO DESTINOS
+   ============================================ */
+
+#destinos {
+    padding: var(--espacamento-grande) 0;
+    background-color: var(--cor-fundo-claro);
+}
+
+.destinos-grid {
+    display: grid;
+    /* 
+        display: grid: Ativa CSS Grid (layout em grade).
+        
+        POR QUÊ Grid e não Flexbox?
+        - Grid é melhor para layouts 2D (linhas E colunas)
+        - Flexbox é melhor para 1D (linha OU coluna)
+        - Grid facilita layouts responsivos com colunas
+        
+        Grid vs Flexbox:
+        - Grid: "Quero 3 colunas que viram 1 em mobile"
+        - Flexbox: "Quero itens em linha que quebram"
+    */
+    grid-template-columns: 1fr;
+    /* 
+        grid-template-columns: Define número e tamanho das colunas.
+        1fr = 1 fração (divide espaço disponível igualmente).
+        
+        MOBILE FIRST: Começa com 1 coluna (cards empilhados).
+        Em desktop, media query muda para 3 colunas.
+        
+        POR QUÊ 1fr e não 100%?
+        - fr (fraction) é específico do Grid
+        - Mais flexível (funciona melhor com gap)
+        - Pode usar repeat(3, 1fr) para 3 colunas iguais
+    */
+    gap: var(--espacamento-medio);
+    /* 
+        gap: Espaço entre itens do grid.
+        POR QUÊ gap e não margin?
+        - Gap é mais simples (não precisa calcular margens negativas)
+        - Espaçamento uniforme automático
+        - Funciona perfeitamente com Grid
+    */
+    margin-top: var(--espacamento-medio);
+    /* Espaço acima do grid (separa do título). */
+}
+
+/* Cards de Destinos */
+.destino-card {
+    background-color: var(--cor-fundo);
+    /* Fundo branco para o card. */
+    border-radius: 10px;
+    /* 
+        border-radius: Arredonda cantos do elemento.
+        POR QUÊ? Visual mais moderno e suave (cantos retos são "duros").
+        10px é um bom valor (não muito arredondado, não muito quadrado).
+    */
+    overflow: hidden;
+    /* 
+        overflow: hidden: Esconde conteúdo que vaza do elemento.
+        POR QUÊ importante aqui?
+        - border-radius só funciona se overflow: hidden
+        - Sem isso, imagem dentro do card vazaria pelos cantos (não arredondaria)
+        - Garante que tudo dentro respeite o border-radius
+        
+        ERRO COMUM: border-radius não funciona porque falta overflow: hidden.
+    */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* 
+        box-shadow: Sombra sutil para dar profundidade ao card.
+        0 4px 6px: Deslocamento vertical + blur
+        rgba(0, 0, 0, 0.1): Preto 10% opaco (sombra suave)
+    */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* 
+        transition: Anima mudanças de propriedades suavemente.
+        
+        SINTAXE: propriedade duração timing-function
+        
+        transform 0.3s ease: Anima transform em 0.3 segundos com easing suave
+        box-shadow 0.3s ease: Anima sombra em 0.3 segundos
+        
+        POR QUÊ transition?
+        - Sem isso, hover seria instantâneo (feio)
+        - Com transition, mudança é suave (melhor UX)
+        
+        ease: Acelera no início, desacelera no fim (curva natural).
+        ALTERNATIVAS: linear (constante), ease-in (lento no início), ease-out (lento no fim)
+    */
+}
+
+.destino-card:hover {
+    transform: translateY(-5px);
+    /* 
+        transform: translateY(-5px): Move card 5px para cima.
+        
+        POR QUÊ transform e não margin-top: -5px?
+        - transform NÃO causa reflow (não recalcula layout)
+        - Performance melhor (animações mais suaves)
+        - margin-top empurraria outros elementos (mudaria layout)
+        
+        translateY: Move no eixo Y (vertical).
+        Negativo (-5px) = para cima, Positivo (5px) = para baixo.
+    */
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    /* 
+        Sombra maior no hover (mais blur, mais opaca).
+        POR QUÊ? Dá sensação de elevação (card "sobe").
+        Feedback visual claro: usuário vê que pode interagir.
+    */
+}
+
+.destino-card img {
+    width: 100%;
+    /* 
+        width: 100%: Imagem ocupa 100% da largura do card.
+        POR QUÊ? Responsivo - imagem se adapta ao tamanho do card.
+        Se card for 300px, imagem será 300px. Se for 500px, será 500px.
+    */
+    height: 250px;
+    /* 
+        height: 250px: Altura fixa para todas as imagens.
+        POR QUÊ altura fixa?
+        - Garante que todos os cards tenham mesma altura (visual limpo)
+        - Sem isso, cards teriam alturas diferentes (feio)
+        
+        ERRO COMUM: Só usar width: 100% sem height = imagens com proporções diferentes.
+    */
+    object-fit: cover;
+    /* 
+        object-fit: cover: Imagem cobre área mantendo proporção (pode cortar).
+        
+        POR QUÊ cover?
+        - Sempre preenche a área (sem espaços vazios)
+        - Mantém proporção (não distorce)
+        - Pode cortar partes, mas sempre cobre
+        
+        ALTERNATIVAS:
+        - contain: Mostra imagem inteira (pode deixar espaço vazio)
+        - fill: Estica imagem (distorce)
+        - none: Tamanho original (pode não cobrir)
+        
+        ERRO COMUM: width + height sem object-fit = imagem distorcida.
+    */
+    display: block;
+    /* 
+        display: block: Remove espaço embaixo da imagem.
+        
+        POR QUÊ necessário?
+        - Imagens são inline por padrão
+        - Elementos inline têm espaço embaixo (para letras como "g", "p", "y")
+        - Esse espaço pode causar gap indesejado
+        
+        ALTERNATIVAS: vertical-align: bottom, mas display: block é mais simples.
+        
+        ERRO COMUM: Gap misterioso embaixo de imagens = falta display: block.
+    */
+}
+
+.card-content {
+    padding: var(--espacamento-pequeno);
+}
+
+.card-content h3 {
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-content p {
+    color: var(--cor-texto-claro);
+    margin-bottom: var(--espacamento-pequeno);
+}
+
+.btn-card {
+    display: inline-block;
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.btn-card:hover,
+.btn-card:focus {
+    background-color: var(--cor-secundaria);
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   SEÇÃO BENEFÍCIOS
+   ============================================ */
+
+#beneficios {
+    padding: var(--espacamento-grande) 0;
+}
+
+.beneficios-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacamento-medio);
+    margin-top: var(--espacamento-medio);
+}
+
+.beneficio-item {
+    text-align: center;
+    padding: var(--espacamento-pequeno);
+}
+
+.beneficio-icon {
+    font-size: 3rem;
+    margin-bottom: var(--espacamento-pequeno);
+}
+
+.beneficio-item h3 {
+    color: var(--cor-primaria);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.beneficio-item p {
+    color: var(--cor-texto-claro);
+}
+
+/* ============================================
+   SEÇÃO DEPOIMENTOS
+   ============================================ */
+
+#depoimentos {
+    padding: var(--espacamento-grande) 0;
+    background-color: var(--cor-fundo-claro);
+}
+
+.depoimentos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacamento-medio);
+    margin-top: var(--espacamento-medio);
+}
+
+.depoimento-card {
+    background-color: var(--cor-fundo);
+    padding: var(--espacamento-medio);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--cor-destaque);
+}
+
+.depoimento-texto {
+    font-style: italic;
+    color: var(--cor-texto);
+    margin-bottom: var(--espacamento-pequeno);
+    font-size: 1.1rem;
+}
+
+.depoimento-autor {
+    color: var(--cor-primaria);
+    font-weight: bold;
+    text-align: right;
+}
+
+/* ============================================
+   SEÇÃO CONTATO
+   ============================================ */
+
+#contato {
+    padding: var(--espacamento-grande) 0;
+    text-align: center;
+}
+
+#contato p {
+    color: var(--cor-texto-claro);
+    margin-bottom: var(--espacamento-medio);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-contato {
+    display: inline-block;
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-contato:hover,
+.btn-contato:focus {
+    background-color: var(--cor-secundaria);
+    transform: translateY(-2px);
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   FOOTER (Rodapé)
+   ============================================ */
+
+footer {
+    background-color: var(--cor-fundo-escuro);
+    color: white;
+    padding: var(--espacamento-grande) 0 var(--espacamento-pequeno);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacamento-medio);
+    margin-bottom: var(--espacamento-medio);
+}
+
+.footer-section h3 {
+    color: var(--cor-destaque);
+    margin-bottom: var(--espacamento-pequeno);
+    font-size: 1.2rem;
+}
+
+.footer-section p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-section a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section a:hover,
+.footer-section a:focus {
+    color: var(--cor-destaque);
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 2px;
+}
+
+.footer-creditos {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: var(--espacamento-pequeno);
+    margin-top: var(--espacamento-medio);
+}
+
+.footer-creditos h3 {
+    color: var(--cor-destaque);
+    margin-bottom: var(--espacamento-pequeno);
+    font-size: 1.1rem;
+}
+
+.footer-creditos p,
+.footer-creditos ul {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-creditos ul {
+    list-style: disc;
+    margin-left: 1.5rem;
+}
+
+.footer-creditos a {
+    color: var(--cor-destaque);
+    text-decoration: underline;
+}
+
+.footer-copyright {
+    text-align: center;
+    padding-top: var(--espacamento-pequeno);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: var(--espacamento-pequeno);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============================================
+   RESPONSIVIDADE (Mobile First)
+   ============================================ */
+
+/* ============================================
+   RESPONSIVIDADE: BREAKPOINT 768px (Tablets)
+   ============================================ */
+
+/* 
+    @media (min-width: 768px): Media query para telas de 768px ou maiores.
+    
+    POR QUÊ 768px?
+    - Tamanho comum de tablets em landscape (iPad, etc)
+    - Ponto de virada onde 1 coluna fica muito espaçada
+    - Padrão da indústria (Bootstrap usa 768px também)
+    
+    min-width: Aplica estilos quando largura é MAIOR OU IGUAL a 768px.
+    max-width: Aplicaria quando largura é MENOR OU IGUAL (menos comum).
+    
+    MOBILE FIRST: Estilos base são para mobile, media queries adicionam para telas maiores.
+    VANTAGEM: Menos código (não precisa sobrescrever tudo).
+*/
+@media (min-width: 768px) {
+    /* Ajustes no Hero */
+    .hero-content h1 {
+        font-size: 3.5rem;
+        /* 
+            Título maior em tablets/desktop.
+            POR QUÊ? Mais espaço disponível = pode usar fonte maior (mais impacto).
+            Mobile: 2.5rem (já definido acima, fora da media query).
+        */
+    }
+    
+    .hero-content p {
+        font-size: 1.5rem;
+        /* Subtítulo também maior em telas maiores. */
+    }
+    
+    /* Grid de 3 colunas para destinos */
+    .destinos-grid {
+        grid-template-columns: repeat(3, 1fr);
+        /* 
+            repeat(3, 1fr): Cria 3 colunas de tamanho igual.
+            MOBILE: 1 coluna (definido acima)
+            TABLET+: 3 colunas (aqui)
+            
+            POR QUÊ 3 colunas?
+            - Cards não ficam muito largos (legibilidade)
+            - Aproveita melhor o espaço horizontal
+            - Visual mais organizado
+        */
+    }
+    
+    /* Grid de 2 colunas para benefícios */
+    .beneficios-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 
+            2 colunas para benefícios (6 itens = 3 linhas de 2).
+            POR QUÊ 2 e não 3?
+            - Benefícios têm mais texto (precisam de mais largura)
+            - 2 colunas = melhor legibilidade
+        */
+    }
+    
+    /* Grid de 3 colunas para depoimentos */
+    .depoimentos-grid {
+        grid-template-columns: repeat(3, 1fr);
+        /* 3 colunas para depoimentos (3 itens = 1 linha). */
+    }
+    
+    /* Footer em 3 colunas */
+    .footer-content {
+        grid-template-columns: repeat(3, 1fr);
+        /* Footer organizado em 3 seções lado a lado. */
+    }
+    
+    /* Ajustes de espaçamento */
+    h2 {
+        font-size: 2.5rem;
+        /* Títulos de seção maiores em telas maiores. */
+    }
+}
+
+/* ============================================
+   RESPONSIVIDADE: BREAKPOINT 1024px (Desktop)
+   ============================================ */
+
+/* 
+    @media (min-width: 1024px): Media query para telas grandes (laptops/desktops).
+    
+    POR QUÊ 1024px?
+    - Tamanho comum de laptops e desktops
+    - Espaço suficiente para 3 colunas de benefícios
+    - Padrão da indústria
+    
+    POR QUÊ breakpoint adicional?
+    - Permite ajustes finos para diferentes tamanhos
+    - 768px: Tablets (2 colunas de benefícios)
+    - 1024px: Desktop (3 colunas de benefícios)
+*/
+@media (min-width: 1024px) {
+    .hero-content h1 {
+        font-size: 4rem;
+        /* 
+            Título ainda maior em desktop.
+            Hierarquia: Mobile (2.5rem) < Tablet (3.5rem) < Desktop (4rem).
+        */
+    }
+    
+    /* Grid de 3 colunas para benefícios em telas grandes */
+    .beneficios-grid {
+        grid-template-columns: repeat(3, 1fr);
+        /* 
+            Benefícios: 2 colunas (768px) → 3 colunas (1024px).
+            POR QUÊ mudar?
+            - Desktop tem espaço suficiente para 3 colunas
+            - Melhor aproveitamento do espaço horizontal
+            - 6 benefícios = 2 linhas de 3 (visual equilibrado)
+        */
+    }
+}

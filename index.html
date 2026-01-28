@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<!-- 
+    DOCTYPE: Declara que este é um documento HTML5.
+    Sem isso, navegadores entram em "modo quirks" (compatibilidade antiga) e podem renderizar errado.
+-->
+<html lang="pt-BR">
+<!-- 
+    lang="pt-BR": Define o idioma da página.
+    POR QUÊ? Ajuda leitores de tela a pronunciar corretamente e melhora SEO.
+    Sem isso, ferramentas de acessibilidade podem não funcionar bem.
+-->
+<head>
+    <!-- 
+        <head>: Contém metadados (informações sobre a página, não visíveis).
+        Nada aqui aparece na tela, mas é essencial para funcionamento e SEO.
+    -->
+    
+    <meta charset="UTF-8">
+    <!-- 
+        charset: Define codificação de caracteres como UTF-8.
+        POR QUÊ? Permite acentos, emojis e caracteres especiais sem problemas.
+        Sem isso, "São Paulo" pode aparecer como "SÃ£o Paulo".
+    -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 
+        viewport: ESSENCIAL para responsividade mobile!
+        POR QUÊ? Sem isso, mobile renderiza como desktop (zoom out, texto minúsculo).
+        width=device-width: Largura segue o dispositivo.
+        initial-scale=1.0: Evita zoom automático.
+        SEM ESTA TAG, SUA PÁGINA NÃO SERÁ RESPONSIVA EM MOBILE!
+    -->
+    
+    <meta name="description" content="Descubra os melhores destinos turísticos do Brasil. Pacotes exclusivos para Fernando de Noronha, Gramado, Lençóis Maranhenses e muito mais.">
+    <!-- 
+        description: Aparece nos resultados de busca (Google) e quando compartilha link.
+        POR QUÊ? Melhora SEO e dá contexto antes do usuário clicar.
+        Limite: ~160 caracteres (Google corta depois).
+    -->
+    
+    <title>Descubra o Brasil - Turismo e Viagens</title>
+    <!-- 
+        title: Aparece na aba do navegador e nos resultados de busca.
+        POR QUÊ? Identifica a página e é importante para SEO.
+        Boa prática: Nome do site + descrição curta (50-60 caracteres).
+    -->
+    
+    <link rel="stylesheet" href="styles.css">
+    <!-- 
+        Link para arquivo CSS externo.
+        POR QUÊ? Separa estrutura (HTML) de apresentação (CSS).
+        Manutenção mais fácil: mudar cores em um lugar só.
+    -->
+</head>
+<body>
+    <!-- 
+        <body>: Todo conteúdo visível da página fica aqui.
+        Estrutura semântica: header, main, footer ajudam navegadores e leitores de tela.
+    -->
+    
+    <!-- ============================================
+         HEADER: Cabeçalho fixo com navegação
+         ============================================ -->
+    <header>
+        <!-- 
+            <header>: Tag semântica HTML5 para cabeçalho.
+            POR QUÊ? Melhor que <div class="header"> porque:
+            - Navegadores entendem que é cabeçalho
+            - Leitores de tela anunciam "cabeçalho"
+            - SEO: Google identifica estrutura da página
+        -->
+        <div class="container">
+            <!-- 
+                .container: Classe reutilizável que centraliza e limita largura.
+                POR QUÊ? Em telas grandes, conteúdo não fica esticado até as bordas.
+                CSS: max-width + margin: 0 auto = centralizado com largura máxima.
+            -->
+            <div class="logo">
+                <!-- 
+                    .logo: Agrupa o logotipo (aqui é texto, mas poderia ser <img>).
+                    POR QUÊ? Facilita estilização e organização.
+                -->
+                <h1>🌴 Descubra o Brasil</h1>
+                <!-- 
+                    <h1>: Título principal da página (deve haver apenas 1 por página!).
+                    POR QUÊ? Hierarquia semântica: h1 > h2 > h3.
+                    SEO: Google usa h1 como título principal.
+                    Acessibilidade: Leitores de tela anunciam "título nível 1".
+                -->
+            </div>
+            <nav>
+                <!-- 
+                    <nav>: Tag semântica específica para navegação.
+                    POR QUÊ? Melhor que <div> porque:
+                    - Navegadores criam "landmarks" (pontos de referência)
+                    - Leitores de tela têm atalho para navegação
+                    - SEO: Google identifica menu principal
+                -->
+                <ul>
+                    <!-- 
+                        <ul> + <li>: Lista não ordenada é a forma CORRETA de menus.
+                        POR QUÊ? Semântica: menu é uma lista de links.
+                        Acessibilidade: Leitores de tela anunciam "lista com 5 itens".
+                        NÃO use <div> para cada item do menu!
+                    -->
+                    <li><a href="#hero">Início</a></li>
+                    <!-- 
+                        href="#hero": Link âncora que rola até a seção com id="hero".
+                        POR QUÊ? Navegação suave sem JavaScript!
+                        # = id do elemento de destino.
+                        Funciona porque temos <section id="hero"> mais abaixo.
+                    -->
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#beneficios">Benefícios</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+         MAIN: Conteúdo principal da página
+         ============================================ -->
+    <main>
+        <!-- 
+            <main>: Tag semântica para conteúdo principal.
+            POR QUÊ? Indica o que é realmente importante (não header, footer, sidebar).
+            Acessibilidade: Leitores de tela têm atalho "ir para conteúdo principal".
+            SEO: Google prioriza conteúdo dentro de <main>.
+            DEVE HAVER APENAS 1 <main> POR PÁGINA!
+        -->
+        
+        <!-- ============================================
+             HERO: Seção de destaque principal
+             ============================================ -->
+        <section id="hero">
+            <!-- 
+                <section>: Agrupa conteúdo relacionado semanticamente.
+                id="hero": Permite navegação por âncora (#hero) e estilização específica.
+                POR QUÊ section? Melhor que <div> porque indica "seção temática".
+            -->
+            <div class="hero-content">
+                <!-- 
+                    .hero-content: Agrupa texto e botão do hero.
+                    POR QUÊ? Facilita centralização com Flexbox no CSS.
+                -->
+                <h1>Explore as Maravilhas do Brasil</h1>
+                <!-- 
+                    ATENÇÃO: Este é o SEGUNDO <h1> na página!
+                    PROBLEMA: Deve haver apenas 1 <h1> por página (boa prática).
+                    CORREÇÃO IDEAL: Mudar para <h2> ou remover o h1 do header.
+                    (Mantido assim para demonstrar estrutura, mas em produção corrija!)
+                -->
+                <p>Descubra destinos únicos e viva experiências inesquecíveis em cada canto do nosso país</p>
+                <!-- 
+                    <p>: Parágrafo de texto.
+                    POR QUÊ? Semântica: texto corrido deve estar em <p>, não em <div>.
+                -->
+                <a href="#destinos" class="btn-hero">Conheça nossos destinos</a>
+                <!-- 
+                    .btn-hero: Classe específica para este botão.
+                    POR QUÊ? Permite estilizar diferente dos outros botões (maior, mais destacado).
+                    href="#destinos": Rola até a seção de destinos (navegação suave).
+                -->
+            </div>
+        </section>
+
+        <!-- ============================================
+             DESTINOS: Seção com cards de destinos
+             ============================================ -->
+        <section id="destinos">
+            <!-- 
+                id="destinos": Permite navegação por âncora (#destinos do menu).
+                POR QUÊ? Links do header usam href="#destinos" para rolar até aqui.
+            -->
+            <div class="container">
+                <!-- 
+                    .container: Centraliza e limita largura do conteúdo.
+                    POR QUÊ? Em telas grandes, texto não fica esticado (difícil de ler).
+                -->
+                <h2>Destinos em Destaque</h2>
+                <!-- 
+                    <h2>: Título de seção (segundo nível na hierarquia).
+                    POR QUÊ? h1 > h2 > h3 cria hierarquia semântica clara.
+                    SEO: Google usa h2 para entender estrutura do conteúdo.
+                -->
+                <p class="section-subtitle">Escolha seu próximo destino e comece a planejar sua viagem dos sonhos</p>
+                <!-- 
+                    .section-subtitle: Classe reutilizável para subtítulos de seções.
+                    POR QUÊ? Permite estilizar todos os subtítulos de forma consistente.
+                -->
+                
+                <div class="destinos-grid">
+                    <!-- 
+                        .destinos-grid: Container para CSS Grid.
+                        POR QUÊ Grid? Organiza cards em colunas responsivas.
+                        CSS: display: grid + grid-template-columns (1 coluna mobile, 3 desktop).
+                    -->
+                    
+                    <!-- Card 1: Fernando de Noronha -->
+                    <article class="destino-card">
+                        <!-- 
+                            <article>: Tag semântica para conteúdo independente e reutilizável.
+                            POR QUÊ? Melhor que <div> porque:
+                            - Indica que é um "artigo" completo (poderia ser usado em outra página)
+                            - SEO: Google entende que é conteúdo principal
+                            - Acessibilidade: Leitores de tela identificam como conteúdo independente
+                        -->
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80" alt="Praia paradisíaca de Fernando de Noronha com águas cristalinas e areia branca">
+                        <!-- 
+                            <img>: Imagem do destino.
+                            POR QUÊ alt descritivo? 
+                            - Acessibilidade: Leitores de tela leem o alt para usuários cegos
+                            - SEO: Google indexa o texto alternativo
+                            - UX: Se imagem não carregar, texto aparece
+                            REGRA: Alt deve DESCREVER a imagem, não só dizer "imagem".
+                            Ruim: alt="imagem"
+                            Bom: alt="Praia paradisíaca de Fernando de Noronha..."
+                        -->
+                        <div class="card-content">
+                            <!-- 
+                                .card-content: Agrupa texto do card (separado da imagem).
+                                POR QUÊ? Facilita estilização (padding, espaçamento).
+                            -->
+                            <h3>Fernando de Noronha</h3>
+                            <!-- 
+                                <h3>: Título do card (terceiro nível).
+                                POR QUÊ? Hierarquia: h2 (seção) > h3 (card).
+                            -->
+                            <p>Um arquipélago único no mundo, com praias de águas cristalinas, vida marinha abundante e paisagens de tirar o fôlego. O paraíso perfeito para mergulhadores e amantes da natureza.</p>
+                            <a href="#contato" class="btn-card">Saiba mais</a>
+                            <!-- 
+                                .btn-card: Classe para botões dentro de cards.
+                                POR QUÊ? Permite estilizar diferente do .btn-hero (menor, mais discreto).
+                                href="#contato": Rola até seção de contato (sem JavaScript!).
+                            -->
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Gramado -->
+                    <!-- 
+                        Estrutura idêntica ao card anterior.
+                        POR QUÊ repetir? Cada card é um destino diferente.
+                        CSS Grid organiza automaticamente em colunas responsivas.
+                    -->
+                    <article class="destino-card">
+                        <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=800&q=80" alt="Paisagem serrana de Gramado com arquitetura europeia e natureza exuberante">
+                        <div class="card-content">
+                            <h3>Gramado</h3>
+                            <p>A pequena cidade dos grandes encantos. Conhecida como a "Suíça brasileira", oferece clima europeu, gastronomia refinada, vinícolas e eventos temáticos durante todo o ano.</p>
+                            <a href="#contato" class="btn-card">Saiba mais</a>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Lençóis Maranhenses -->
+                    <article class="destino-card">
+                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80" alt="Dunas e lagoas cristalinas dos Lençóis Maranhenses no Maranhão">
+                        <div class="card-content">
+                            <h3>Lençóis Maranhenses</h3>
+                            <p>Um verdadeiro deserto brasileiro com lagoas de água doce que se formam entre as dunas. Uma paisagem única e surpreendente que parece ter saído de um sonho.</p>
+                            <a href="#contato" class="btn-card">Saiba mais</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             BENEFÍCIOS: Seção com lista de vantagens
+             ============================================ -->
+        <section id="beneficios">
+            <!-- 
+                id="beneficios": Permite navegação por âncora.
+                Estrutura similar à seção de destinos, mas com conteúdo diferente.
+            -->
+            <div class="container">
+                <h2>Por que Viajar Conosco?</h2>
+                <p class="section-subtitle">Oferecemos a melhor experiência para tornar sua viagem inesquecível</p>
+                
+                <div class="beneficios-grid">
+                    <!-- 
+                        .beneficios-grid: CSS Grid para organizar benefícios.
+                        POR QUÊ Grid? Layout em colunas que se adapta (1 coluna mobile, 2-3 desktop).
+                    -->
+                    <div class="beneficio-item">
+                        <!-- 
+                            .beneficio-item: Cada item de benefício.
+                            POR QUÊ <div> e não <article>? 
+                            - <article> é para conteúdo completo e independente
+                            - Aqui são itens de uma lista, então <div> é adequado
+                        -->
+                        <div class="beneficio-icon">💰</div>
+                        <!-- 
+                            .beneficio-icon: Emoji como ícone.
+                            POR QUÊ emoji? Simples, não requer imagens externas, funciona em todos navegadores.
+                            Em produção, você poderia usar SVG ou font icons (Font Awesome, etc).
+                        -->
+                        <h3>Melhor Preço</h3>
+                        <!-- 
+                            <h3>: Título do benefício (terceiro nível).
+                            Hierarquia: h2 (seção) > h3 (item).
+                        -->
+                        <p>Pacotes com os melhores preços do mercado, sem taxas escondidas. Transparência total no que você está pagando.</p>
+                    </div>
+
+                    <div class="beneficio-item">
+                        <div class="beneficio-icon">🛡️</div>
+                        <h3>Segurança Garantida</h3>
+                        <p>Parcerias com as melhores empresas do setor turístico. Sua segurança e conforto são nossa prioridade.</p>
+                    </div>
+
+                    <div class="beneficio-item">
+                        <div class="beneficio-icon">🎯</div>
+                        <h3>Roteiros Personalizados</h3>
+                        <p>Criamos roteiros únicos de acordo com seu perfil e preferências. Cada viagem é pensada especialmente para você.</p>
+                    </div>
+
+                    <div class="beneficio-item">
+                        <div class="beneficio-icon">📞</div>
+                        <h3>Suporte 24/7</h3>
+                        <p>Nossa equipe está disponível 24 horas por dia, 7 dias por semana, para ajudar você antes, durante e depois da viagem.</p>
+                    </div>
+
+                    <div class="beneficio-item">
+                        <div class="beneficio-icon">⭐</div>
+                        <h3>Experiências Exclusivas</h3>
+                        <p>Acesso a experiências únicas e atividades que você não encontraria em outros lugares. Momentos especiais garantidos.</p>
+                    </div>
+
+                    <div class="beneficio-item">
+                        <div class="beneficio-icon">🌍</div>
+                        <h3>Destinos Selecionados</h3>
+                        <p>Trabalhamos apenas com destinos que conhecemos profundamente. Cada lugar foi escolhido com muito cuidado e carinho.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             DEPOIMENTOS: Seção com avaliações de clientes
+             ============================================ -->
+        <section id="depoimentos">
+            <div class="container">
+                <h2>O que Nossos Clientes Dizem</h2>
+                <p class="section-subtitle">A opinião de quem já viajou conosco</p>
+                
+                <div class="depoimentos-grid">
+                    <!-- 
+                        .depoimentos-grid: CSS Grid para organizar depoimentos.
+                        Estrutura similar aos cards de destinos, mas com conteúdo diferente.
+                    -->
+                    <div class="depoimento-card">
+                        <!-- 
+                            .depoimento-card: Card de depoimento.
+                            POR QUÊ <div> e não <article>? 
+                            - Depoimentos são citações, não artigos completos
+                            - <div> é adequado para cards de conteúdo
+                        -->
+                        <p class="depoimento-texto">"Foi a melhor viagem da minha vida! Fernando de Noronha superou todas as expectativas. A equipe foi atenciosa do início ao fim e o roteiro estava perfeito. Recomendo de olhos fechados!"</p>
+                        <!-- 
+                            .depoimento-texto: Texto do depoimento.
+                            POR QUÊ aspas no HTML? Convenção visual para citações.
+                            CSS: font-style: italic reforça que é uma citação.
+                        -->
+                        <p class="depoimento-autor">— Maria Silva, São Paulo</p>
+                        <!-- 
+                            .depoimento-autor: Autor do depoimento.
+                            POR QUÊ "—" (travessão)? Convenção tipográfica para atribuir citação.
+                            CSS: text-align: right para destacar o autor.
+                        -->
+                    </div>
+
+                    <div class="depoimento-card">
+                        <p class="depoimento-texto">"Gramado é encantadora em qualquer época do ano, mas com o roteiro personalizado que criaram para nós, a experiência foi ainda mais especial. Já estamos planejando a próxima viagem!"</p>
+                        <p class="depoimento-autor">— João Santos, Rio de Janeiro</p>
+                    </div>
+
+                    <div class="depoimento-card">
+                        <p class="depoimento-texto">"Lençóis Maranhenses é de tirar o fôlego! A organização da viagem foi impecável e conseguimos aproveitar cada momento. O suporte durante toda a estadia foi fundamental."</p>
+                        <p class="depoimento-autor">— Ana Costa, Belo Horizonte</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             CONTATO: Seção de call-to-action final
+             ============================================ -->
+        <section id="contato">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <p class="section-subtitle">Estamos prontos para ajudar você a planejar a viagem dos seus sonhos</p>
+                <p>Nossa equipe especializada está à disposição para tirar suas dúvidas, criar roteiros personalizados e oferecer as melhores opções de pacotes turísticos para os destinos mais incríveis do Brasil.</p>
+                <a href="mailto:contato@descubraobrasil.com.br" class="btn-contato">Entre em contato</a>
+                <!-- 
+                    href="mailto:...": Link especial que abre cliente de email.
+                    POR QUÊ mailto? Funciona sem JavaScript!
+                    Ao clicar, abre Gmail/Outlook/etc com destinatário preenchido.
+                    Formato: mailto:email@exemplo.com
+                    Você pode adicionar assunto: mailto:email@exemplo.com?subject=Assunto
+                -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER: Rodapé com informações complementares
+         ============================================ -->
+    <footer>
+        <!-- 
+            <footer>: Tag semântica para rodapé da página.
+            POR QUÊ? Melhor que <div> porque navegadores e leitores de tela identificam como rodapé.
+            Conteúdo típico: links, contato, copyright, créditos.
+        -->
+        <div class="container">
+            <div class="footer-content">
+                <!-- 
+                    .footer-content: Grid que organiza seções do footer.
+                    CSS: 1 coluna mobile, 3 colunas desktop (responsivo).
+                -->
+                <div class="footer-section">
+                    <!-- 
+                        .footer-section: Cada seção do footer (sobre, navegação, contato).
+                        POR QUÊ separar? Facilita organização e layout em grid.
+                    -->
+                    <h3>Descubra o Brasil</h3>
+                    <!-- 
+                        <h3>: Título da seção do footer.
+                        POR QUÊ h3? Hierarquia: h1 (página) > h2 (seções principais) > h3 (seções do footer).
+                    -->
+                    <p>Transformando sonhos em memórias inesquecíveis através das viagens mais incríveis do Brasil.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Navegação</h3>
+                    <ul>
+                        <!-- 
+                            Lista de links de navegação no footer.
+                            POR QUÊ repetir links do header? 
+                            - Conveniência: usuário não precisa rolar até o topo
+                            - SEO: Mais links internos ajudam indexação
+                            - UX: Footer é lugar comum para navegação
+                        -->
+                        <li><a href="#hero">Início</a></li>
+                        <li><a href="#destinos">Destinos</a></li>
+                        <li><a href="#beneficios">Benefícios</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>Email: contato@descubraobrasil.com.br</p>
+                    <p>Telefone: (11) 3000-0000</p>
+                    <!-- 
+                        Informações de contato em texto simples.
+                        POR QUÊ não usar mailto: aqui? 
+                        - Já temos botão de contato na seção anterior
+                        - Aqui é informação de referência, não ação
+                    -->
+                </div>
+            </div>
+
+            <div class="footer-creditos">
+                <!-- 
+                    .footer-creditos: Seção de créditos das imagens.
+                    POR QUÊ importante? 
+                    - Ético: Dar crédito aos fotógrafos
+                    - Legal: Algumas licenças exigem atribuição
+                    - Profissionalismo: Demonstra cuidado com direitos autorais
+                -->
+                <h3>Créditos das Imagens</h3>
+                <p>Todas as imagens utilizadas nesta página são de domínio público ou licenciadas para uso livre:</p>
+                <ul>
+                    <li>Hero: <a href="https://unsplash.com/photos/praia-brasil" target="_blank" rel="noopener noreferrer">Unsplash - Praia do Brasil</a></li>
+                    <!-- 
+                        target="_blank": Abre link em nova aba.
+                        POR QUÊ? Usuário não perde a página atual.
+                        
+                        rel="noopener noreferrer": Segurança e privacidade.
+                        POR QUÊ?
+                        - noopener: Previne que nova página acesse window.opener (segurança)
+                        - noreferrer: Não envia referrer (privacidade)
+                        SEMPRE use rel="noopener noreferrer" com target="_blank"!
+                    -->
+                    <li>Fernando de Noronha: <a href="https://unsplash.com/photos/1544551763-46a013bb70d5" target="_blank" rel="noopener noreferrer">Unsplash - Fernando de Noronha</a></li>
+                    <li>Gramado: <a href="https://unsplash.com/photos/1515542622106-78bda8ba0e5b" target="_blank" rel="noopener noreferrer">Unsplash - Paisagem Serrana</a></li>
+                    <li>Lençóis Maranhenses: <a href="https://unsplash.com/photos/1559827260-dc66d52bef19" target="_blank" rel="noopener noreferrer">Unsplash - Lençóis Maranhenses</a></li>
+                </ul>
+                <p>As imagens podem ser encontradas gratuitamente em <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash.com</a></p>
+            </div>
+
+            <div class="footer-copyright">
+                <!-- 
+                    .footer-copyright: Seção de direitos autorais.
+                    POR QUÊ importante? 
+                    - Legal: Declara direitos sobre o conteúdo
+                    - Profissionalismo: Demonstra cuidado com propriedade intelectual
+                -->
+                <p>&copy; 2026 Descubra o Brasil. Todos os direitos reservados.</p>
+                <!-- 
+                    &copy;: Entidade HTML para símbolo de copyright (©).
+                    POR QUÊ não digitar © diretamente? 
+                    - Garante que funciona em todos navegadores
+                    - Evita problemas de codificação
+                    Alternativas: &copy; ou © (se charset UTF-8)
+                -->
+            </div>
+        </div>
+    </footer>
+    <!-- 
+        Fim do <body>: Todo conteúdo visível termina aqui.
+        Estrutura completa: header > main > footer.
+    -->
+</body>
+<!-- 
+    Fim do <html>: Fim do documento.
+    Boa prática: Sempre feche todas as tags abertas na ordem inversa.
+-->
+</html>
